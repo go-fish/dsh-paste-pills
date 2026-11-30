@@ -1,0 +1,4 @@
+# Host half of the bundle; the Client half renders the composer rail.
+- insert:
+    - id: dsh-paste-pills
+      name: dsh-paste-pills

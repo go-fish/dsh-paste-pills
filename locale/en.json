@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paste pills",
+    "description": "Unified compact pills for everything you paste: text, code, links, screenshots, images, videos, audio and files become inline chips in the composer with per-type icons and colors, hover previews, click-through dialogs (copy, open in browser) and whole-chip Ctrl+Z undo; sent messages keep the pill look in the transcript, image markers open the full picture, folded text expands on click. Selecting text floats one cohesive quote/copy toolbar: in the document preview it quotes into the composer or copies; in the transcript the same bar replaces the native quote trigger, restoring markdown source for rendered selections. Known limit: sent prose cannot embed image thumbnails; [Image N] markers stand in."
+  }
+}

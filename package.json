@@ -1,0 +1,41 @@
+{
+  "name": "dsh-paste-pills",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Unified paste pills for the DSH composer and transcript: every pasted text, code, link, screenshot, image, video, audio or file becomes one compact inline pill with a per-type icon and color, hover preview and whole-pill undo; sent messages keep the pill look, and one cohesive selection toolbar handles quote and copy.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "paste",
+    "attachment",
+    "composer"
+  ],
+  "license": "MIT"
+}
