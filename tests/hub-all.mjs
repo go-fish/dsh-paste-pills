@@ -244,6 +244,79 @@ runTimers()
 const noDomBar = !bodyChildren.some(c => c.getAttribute && c.getAttribute('data-paste-hub') === 'selbar' && !c.removed)
 check('transcript: no DOM bar (slot bar owns it)', noDomBar)
 
+// ===== 8b) float-hosted preview (dsh-float-preview) matches via data-document-preview =====
+const floatPane = makeEl('div')
+floatPane.setAttribute('data-dockkit-float', '')
+const floatPreview = makeEl('div')
+floatPreview.setAttribute('data-document-preview', 'f1')
+floatPane.closest = () => null
+floatPreview.closest = (sel) => (sel.includes('data-document-preview') ? floatPreview : null)
+armSelection(floatPreview, '浮窗里的预览文字', proseFrag)
+void (docListeners.pointerup ?? []).forEach(fn => fn({}))
+runTimers()
+const fbar = bodyChildren.find(c => c.getAttribute && c.getAttribute('data-paste-hub') === 'selbar' && !c.removed)
+const fkinds = (fbar?.children ?? []).map(b => b.getAttribute('data-kind')).filter(Boolean)
+check('float preview bar: quote,copy', fkinds.join(',') === 'quote,copy')
+
+// Any pane-level surface works even without TextPreview's own marker:
+// a foreign renderer inside a dock pane, and a float pane.
+const dockPane = makeEl('div')
+dockPane.setAttribute('data-dockkit-pane', '')
+dockPane.closest = (sel) => (sel.includes('data-dockkit-pane') ? dockPane : null)
+armSelection(dockPane, '别的渲染器内容', proseFrag)
+void (docListeners.pointerup ?? []).forEach(fn => fn({}))
+runTimers()
+const dbar0 = bodyChildren.find(c => c.getAttribute && c.getAttribute('data-paste-hub') === 'selbar' && !c.removed)
+check('dock pane (any renderer) bar', dbar0 !== undefined)
+const sidePanel = makeEl('div')
+sidePanel.setAttribute('data-sidebar-right-panel', '')
+sidePanel.closest = (sel) => (sel.includes('data-sidebar-right-panel') ? sidePanel : null)
+armSelection(sidePanel, '终端输出文字', proseFrag)
+void (docListeners.pointerup ?? []).forEach(fn => fn({}))
+runTimers()
+const tbar = bodyChildren.find(c => c.getAttribute && c.getAttribute('data-paste-hub') === 'selbar' && !c.removed)
+check('sidebar panel (terminal etc.) bar', tbar !== undefined)
+
+// Scroll no longer kills the bar: it follows the live selection.
+void (docListeners.scroll ?? []).forEach(fn => fn({}))
+runTimers()
+const sbar2 = bodyChildren.find(c => c.getAttribute && c.getAttribute('data-paste-hub') === 'selbar' && !c.removed)
+check('scroll follows instead of hiding', sbar2 === tbar && tbar.style.left !== '')
+currentSelection = null
+void (docListeners.scroll ?? []).forEach(fn => fn({}))
+const sbar3 = bodyChildren.some(c => c.getAttribute && c.getAttribute('data-paste-hub') === 'selbar' && !c.removed)
+check('scroll hides once selection is gone', sbar3 === false)
+
+// ===== 9) the text preview dialog whitelists the toolbar =====
+const dialog = makeEl('div')
+dialog.setAttribute('data-paste-hub', 'textscrim')
+dialog.closest = (sel) => {
+  if (sel.includes('textscrim') && sel.includes('data-paste-hub')) return dialog
+  if (sel.trim() === '[data-paste-hub]') return dialog
+  return null
+}
+armSelection(dialog, '弹窗里的一段源码', codeFrag)
+void (docListeners.pointerup ?? []).forEach(fn => fn({}))
+runTimers()
+const dbar = bodyChildren.find(c => c.getAttribute && c.getAttribute('data-paste-hub') === 'selbar' && !c.removed)
+const dkinds = (dbar?.children ?? []).map(b => b.getAttribute('data-kind')).filter(Boolean)
+check('dialog bar: quote,copy', dkinds.join(',') === 'quote,copy')
+const dCopy = dbar.children.find(b => b.getAttribute('data-kind') === 'copy')
+check('dialog copy is verbatim 复制', dCopy.innerHTML.includes('复制') && !dCopy.innerHTML.includes('复制源码'))
+dCopy.handlers.click({ stopPropagation() {}, preventDefault() {} })
+await new Promise(r => setImmediate(r))
+check('dialog copy payload is the text', copied.at(-1) === '弹窗里的一段源码')
+
+// Other plugin surfaces (a sent pill) still exclude the bar.
+const pill = makeEl('span')
+pill.setAttribute('data-paste-hub', 'sentpill')
+pill.closest = (sel) => (sel.trim() === '[data-paste-hub]' ? pill : null)
+armSelection(pill, '胶囊文字', proseFrag)
+void (docListeners.pointerup ?? []).forEach(fn => fn({}))
+runTimers()
+const pillBarGone = !bodyChildren.some(c => c.getAttribute && c.getAttribute('data-paste-hub') === 'selbar' && !c.removed)
+check('other plugin surfaces stay excluded', pillBarGone)
+
 disposeBar()
 
 // ===== summary =====

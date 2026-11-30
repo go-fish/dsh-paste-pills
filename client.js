@@ -87,8 +87,8 @@ window.__ModuleLoader__.load({
 [${ATTR}="bar"]{display:block;height:100%;border-radius:inherit;background:var(--dsw-alias-brand-primary,#2b7fff);transition:width .2s ease}
 [${ATTR}="bar"][data-indeterminate="1"]{width:35%!important;animation:paste-hub-slide 1.2s ease-in-out infinite alternate}
 @keyframes paste-hub-slide{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
-[${ATTR}="overlay"]{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:32px;background:rgba(0,0,0,.32);pointer-events:none}
-[${ATTR}="pop"]{position:fixed;z-index:58;box-sizing:border-box;max-width:min(440px,90vw);padding:10px 12px;border:1px solid var(--dsw-alias-border-l1,rgba(128,128,128,.28));border-radius:12px;background:var(--dsw-alias-bg-base,#fff);box-shadow:0 12px 32px rgba(0,0,0,.22);color:var(--dsw-alias-label-primary,inherit);pointer-events:none;animation:paste-hub-fade .1s ease}
+[${ATTR}="overlay"]{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:32px;background:rgba(0,0,0,.32);pointer-events:none}
+[${ATTR}="pop"]{position:fixed;z-index:2147483000;box-sizing:border-box;max-width:min(440px,90vw);padding:10px 12px;border:1px solid var(--dsw-alias-border-l1,rgba(128,128,128,.28));border-radius:12px;background:var(--dsw-alias-bg-base,#fff);box-shadow:0 12px 32px rgba(0,0,0,.22);color:var(--dsw-alias-label-primary,inherit);pointer-events:none;animation:paste-hub-fade .1s ease}
 [${ATTR}="pophead"]{display:flex;align-items:baseline;gap:8px;min-width:0;margin-bottom:6px}
 [${ATTR}="poptitle"]:empty{display:none}
 [${ATTR}="pophead"]:has([${ATTR}="poptitle"]:empty){justify-content:flex-end;margin-bottom:4px}
@@ -97,7 +97,7 @@ window.__ModuleLoader__.load({
 [${ATTR}="popsnip"]{margin:0;overflow:hidden;max-height:190px;font-family:var(--dsw-font-family-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-primary,inherit)}
 [${ATTR}="popimg"]{display:block;max-width:100%;max-height:190px;border-radius:6px;object-fit:contain}
 [${ATTR}="popthumb"]{display:block;width:100%;max-height:190px;border-radius:6px;object-fit:contain;background:rgba(128,128,128,.12)}
-[${ATTR}="scrim"]{position:fixed;inset:0;z-index:59;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:6vh 5vw;background:rgba(0,0,0,.62);pointer-events:auto;animation:paste-hub-fade .12s ease}
+[${ATTR}="scrim"]{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:6vh 5vw;background:rgba(0,0,0,.62);pointer-events:auto;animation:paste-hub-fade .12s ease}
 @keyframes paste-hub-fade{from{opacity:0}to{opacity:1}}
 [${ATTR}="panel"]{display:flex;flex-direction:column;box-sizing:border-box;max-width:min(880px,100%);max-height:88vh;padding:14px;border:1px solid var(--dsw-alias-border-l1,rgba(128,128,128,.28));border-radius:16px;background:var(--dsw-alias-bg-base,#1c1c1e);box-shadow:0 24px 64px rgba(0,0,0,.42);color:var(--dsw-alias-label-primary,#fff)}
 [${ATTR}="panelhead"]{display:flex;align-items:center;gap:12px;min-width:0;padding:2px 4px 12px}
@@ -131,7 +131,7 @@ window.__ModuleLoader__.load({
 [data-composer-card] [data-quote-preview] [data-quote-preview-text]{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 [data-composer-card] [data-quote-preview] button{display:inline-flex;align-items:center;gap:3px;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
 [${ATTR}="selbar"][${ATTR}-inline]{position:relative;left:auto;top:auto;z-index:auto}
-[${ATTR}="selbar"]{position:fixed;z-index:57;display:inline-flex;align-items:stretch;height:32px;padding:3px;border:1px solid var(--dsw-alias-border-l1,rgba(128,128,128,.28));border-radius:10px;background:var(--dsw-alias-bg-base,#fff);box-shadow:0 8px 24px rgba(0,0,0,.16),0 1px 4px rgba(0,0,0,.08)}
+[${ATTR}="selbar"]{position:fixed;z-index:2147483000;display:inline-flex;align-items:stretch;height:32px;padding:3px;border:1px solid var(--dsw-alias-border-l1,rgba(128,128,128,.28));border-radius:10px;background:var(--dsw-alias-bg-base,#fff);box-shadow:0 8px 24px rgba(0,0,0,.16),0 1px 4px rgba(0,0,0,.08)}
 [${ATTR}="selbar"] [${ATTR}="selbtn"]{display:inline-flex;align-items:center;gap:5px;height:100%;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-primary,inherit);font:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:background-color .12s ease,color .12s ease}
 [${ATTR}="selbar"] [${ATTR}="selbtn"]:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary,#2b7fff) 10%,transparent);color:var(--dsw-alias-state-business-primary,var(--dsw-alias-brand-primary,#2b7fff))}
 [${ATTR}="selbar"] [${ATTR}="selbtn"] svg{flex:none;width:13px;height:13px}
@@ -2473,25 +2473,37 @@ window.__ModuleLoader__.load({
         const range = sel.getRangeAt(0)
         const el = elementOf(range.commonAncestorContainer)
         if (el === null || typeof el.closest !== 'function') return null
+        // The text preview dialog is whitelisted: its body is already the raw
+        // source, so quoting and verbatim copying both make sense there.
+        const inDialog = el.closest('[data-paste-hub="textscrim"]') !== null
         // The composer, native controls and this plugin's own surfaces keep
         // their own behaviors.
         if (el.closest('[data-composer-card], input, textarea, select') !== null) return null
-        if (el.closest(`[${ATTR}]`) !== null) return null
+        if (!inDialog && el.closest(`[${ATTR}]`) !== null) return null
         const text = String(sel.toString() ?? '')
         if (text.trim() === '') return null
-        const inPreview = el.closest('[data-document-preview]') !== null
+        // Panel level, not renderer level: every sidebar-right surface —
+        // docked or floating, any preview renderer, terminal, browser, file
+        // tree — carries one of these, so the toolbar follows the panel
+        // wherever a plugin like dsh-float-preview re-hosts it, and any
+        // future renderer works without per-case code.
+        const inPreview = el.closest(
+          '[data-document-preview], [data-sidebar-right-panel], [data-dockkit-pane], [data-dockkit-float]',
+        ) !== null
         let markdown = null
-        try {
-          const fragment = range.cloneContents()
-          if (fragment !== null && hasMarkdownShapes(fragment)) {
-            const source = mdBlock(fragment).replace(/\n{3,}/gu, '\n\n').trim()
-            if (source !== '') markdown = source
-          }
-        } catch { /* a selection that cannot be cloned has no source form */ }
-        // Preview-only: the transcript's toolbar is the slot bar above, and
-        // allowing both would float two bars over one selection.
-        if (!inPreview) return null
-        return { text, markdown, inPreview, rect: range.getBoundingClientRect() }
+        if (!inDialog) {
+          try {
+            const fragment = range.cloneContents()
+            if (fragment !== null && hasMarkdownShapes(fragment)) {
+              const source = mdBlock(fragment).replace(/\n{3,}/gu, '\n\n').trim()
+              if (source !== '') markdown = source
+            }
+          } catch { /* a selection that cannot be cloned has no source form */ }
+        }
+        // Preview and dialog only: the transcript's toolbar is the slot bar
+        // above, and allowing both would float two bars over one selection.
+        if (!inPreview && !inDialog) return null
+        return { text, markdown, inPreview, inDialog, rect: range.getBoundingClientRect() }
       }
       const makeButton = (kind, label, onClick) => {
         const btn = document.createElement('button')
@@ -2517,12 +2529,12 @@ window.__ModuleLoader__.load({
         const found = context()
         if (found === null) { hide(); return }
         const actions = liveRef.current?.inputActions
-        const canQuote = found.inPreview === true
+        const canQuote = (found.inPreview === true || found.inDialog === true)
           && actions !== undefined && typeof actions.insertQuote === 'function'
         // In the preview the copy button always shows: rendered content gets
         // its source restored, everything else copies as plain text. Outside
         // the preview, copying only earns a button when it restores something.
-        const canCopy = found.markdown !== null || found.inPreview === true
+        const canCopy = found.markdown !== null || found.inPreview === true || found.inDialog === true
         if (!canQuote && !canCopy) { hide(); return }
         hide()
         bar = document.createElement('div')
@@ -2558,6 +2570,9 @@ window.__ModuleLoader__.load({
           bar.append(copyBtn)
         }
         document.body.append(bar)
+        place(found)
+      }
+      const place = (found) => {
         const box = found.rect
         const width = bar.offsetWidth
         const left = Math.max(8, Math.min(box.left, window.innerWidth - width - 8))
@@ -2569,7 +2584,16 @@ window.__ModuleLoader__.load({
         const sel = document.getSelection()
         if (sel === null || sel.isCollapsed) hide()
       }
-      const onScroll = () => { hide() }
+      const onScroll = () => {
+        // A scroll anywhere used to hide the bar outright, which a float
+        // panel's settling scroll exploited to kill it right after the
+        // selection. Follow the selection instead: reseat the bar while the
+        // selection lives, hide once it is gone.
+        if (bar === null) return
+        const current = context()
+        if (current === null) { hide(); return }
+        place(current)
+      }
       const onKey = (event) => { if (event.key === 'Escape') hide() }
       document.addEventListener('pointerup', onUp, true)
       document.addEventListener('selectionchange', onChange, true)

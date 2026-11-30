@@ -1,6 +1,6 @@
 {
   "name": "dsh-paste-pills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Unified paste pills for the DSH composer and transcript: every pasted text, code, link, screenshot, image, video, audio or file becomes one compact inline pill with a per-type icon and color, hover preview and whole-pill undo; sent messages keep the pill look, and one cohesive selection toolbar handles quote and copy.",
   "exports": {
