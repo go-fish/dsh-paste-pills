@@ -29,7 +29,7 @@ DSH 的统一粘贴胶囊：任何粘贴进输入框的内容都变成一枚紧�
 **dsh CLI**
 
 ```sh
-dsh plugin --profile <profile> add https://github.com/go-fish/dsh-paste-pills/archive/refs/tags/v0.1.0.tar.gz
+dsh plugin --profile <profile> add https://github.com/go-fish/dsh-paste-pills/archive/refs/tags/v1.0.0.tar.gz
 ```
 
 `<profile>` 换成你的 profile 名（如 `desktop`、`web`）。同一条 `add` 命令也用于更新已装版本；安装或更新后重启 DSH。
@@ -82,7 +82,7 @@ Unified paste pills for DSH: everything you paste into the composer becomes one 
 **dsh CLI**
 
 ```sh
-dsh plugin --profile <profile> add https://github.com/go-fish/dsh-paste-pills/archive/refs/tags/v0.1.0.tar.gz
+dsh plugin --profile <profile> add https://github.com/go-fish/dsh-paste-pills/archive/refs/tags/v1.0.0.tar.gz
 ```
 
 Replace `<profile>` with your profile name (e.g. `desktop`, `web`). The same `add` command updates an existing installation; restart DSH after installing or updating.
